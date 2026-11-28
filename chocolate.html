@@ -299,6 +299,8 @@
 
     /* long, thin bars get more width and a steeper tilt */
     .photo.wide { max-width: 520px; transform: rotate(-12deg); }
+    /* upright shots stay upright and are capped by height */
+    .photo.tall { width: auto; max-height: 300px; transform: none; }
 
     /* fade-up on scroll */
     .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2,.7,.2,1); }
@@ -338,6 +340,7 @@
       .art-svg { max-width: 150px; }
       .photo { max-width: 160px; }
       .photo.wide { max-width: none; width: 125%; transform: rotate(-18deg); }
+      .photo.tall { max-height: 150px; }
       .ghost, .band.flip .ghost { font-size: 8.5rem; bottom: -0.18em; }
       .rank { font-size: 0.85rem; }
       .copy h2 { margin-top: 0.3rem; gap: 0.2rem; }
@@ -434,6 +437,7 @@
     <rect x="-10" y="203.84" width="324" height="10" rx="4" fill="#000" opacity="0.12"/>
   </g>
 </svg>
+          <img class="photo tall" src="images/chocolates/02.webp" alt="Läderach FrischSchoggi Dubai milk" loading="lazy">
         </div>
       </div>
     </section>
