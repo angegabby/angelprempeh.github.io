@@ -638,3 +638,8 @@ footer p {
 @media (max-width: 768px) {
     #outside-medicine .chocolate-card { padding: 2rem 0; }
 }
+
+/* Winn CIPP photo: keep its own proportions on phones so the face and certificate both show */
+@media (max-width: 768px) {
+    #activities .project-image img.winn-photo { height: auto !important; }
+}
