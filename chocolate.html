@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angel’s List of Finest Premium Chocolates | Angel G. A. Prempeh</title>
+  <meta name="description" content="Angel Prempeh’s running ranked list of the finest premium chocolates, sent from friends’ travels all over the world.">
+  <link rel="canonical" href="https://angelprempeh.com/chocolate.html">
+  <meta name="theme-color" content="#1c0e07">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cocoa-deep: #140904;
+      --cocoa: #2a160c;
+      --milk: #6b4027;
+      --cream: #f3e6d3;
+      --cream-dim: #cdb79c;
+      --gold: #d4a85a;
+      --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { background: var(--cocoa-deep); }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--sans);
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 168, 90, 0.18), transparent 70%),
+        radial-gradient(ellipse 60% 60% at 100% 100%, rgba(107, 64, 39, 0.35), transparent 70%),
+        linear-gradient(180deg, var(--cocoa) 0%, var(--cocoa-deep) 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* faint grain so it feels like a surface, not a flat color */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .wrap {
+      position: relative;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .back {
+      display: inline-block;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      color: var(--cream-dim);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .back:hover { color: var(--gold); }
+
+    header {
+      text-align: center;
+      padding: 4rem 0 3rem;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 1.05;
+      margin: 1rem auto 0;
+      max-width: 14ch;
+      color: var(--cream);
+    }
+
+    .rule {
+      width: 90px;
+      height: 1px;
+      margin: 1.75rem auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .intro {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+      line-height: 1.55;
+      max-width: 40rem;
+      margin: 0 auto;
+      color: var(--cream-dim);
+    }
+
+    /* the list, laid out like pieces of a chocolate bar */
+    .bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      background: #1a0c05;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(212, 168, 90, 0.12);
+    }
+
+    .piece {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 170px;
+      padding: 1.25rem 1.25rem 1.1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--cream);
+      background: linear-gradient(145deg, #5c3621 0%, #43261a 55%, #351d12 100%);
+      box-shadow:
+        inset 3px 3px 0 rgba(255, 220, 180, 0.09),
+        inset -4px -4px 0 rgba(0, 0, 0, 0.35),
+        0 2px 4px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .piece:hover,
+    .piece:focus-visible {
+      transform: translateY(-3px);
+      outline: none;
+      box-shadow:
+        inset 3px 3px 0 rgba(255, 220, 180, 0.12),
+        inset -4px -4px 0 rgba(0, 0, 0, 0.35),
+        0 12px 24px rgba(0, 0, 0, 0.5),
+        0 0 0 1px var(--gold);
+    }
+
+    .rank {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 2.6rem;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .piece:nth-child(-n+3) .rank {
+      font-size: 3.2rem;
+      text-shadow: 0 0 18px rgba(212, 168, 90, 0.35);
+    }
+
+    .name {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.3rem;
+      line-height: 1.2;
+      margin-top: 0.9rem;
+    }
+
+    .flag {
+      font-size: 1.25rem;
+      margin-top: 0.6rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3.5rem;
+      font-size: 0.85rem;
+      color: rgba(205, 183, 156, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      .wrap { padding: 1.25rem 1rem 3rem; }
+      header { padding: 2.5rem 0 2rem; }
+      .bar { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px; border-radius: 14px; }
+      .piece { min-height: 130px; padding: 0.9rem 0.85rem 0.8rem; border-radius: 8px; }
+      .rank { font-size: 2rem; }
+      .piece:nth-child(-n+3) .rank { font-size: 2.4rem; }
+      .name { font-size: 1.05rem; margin-top: 0.6rem; }
+      .flag { font-size: 1rem; margin-top: 0.4rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .piece { transition: none; }
+      .piece:hover { transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html#outside-medicine">← Back to angelprempeh.com</a>
+
+    <header>
+      <p class="eyebrow">Outside Medicine</p>
+      <h1>Angel’s List of Finest Premium Chocolates</h1>
+      <div class="rule"></div>
+      <p class="intro">My absolute dream job is to be a chocolatier. For now, I appreciate premium chocolate any chance I get.
+        Friends send me chocolate from their travels all over the world, and I eat as much as I can so I can rank it.
+        This is my running list.</p>
+    </header>
+
+    <main class="bar" aria-label="Ranked chocolate list">
+      <a class="piece" href="https://tonyschocolonely.com/uk/en/our-chocolate/product/everything-bar" target="_blank" rel="noopener noreferrer">
+        <span class="rank">1</span>
+        <span class="name">Tony’s Chocolonely (caramel, nougat and pretzel)</span>
+        <span class="flag">🇳🇱</span>
+      </a>
+      <a class="piece" href="https://laderach.com/us-en/10106054-frischschoggi-dubai-milk" target="_blank" rel="noopener noreferrer">
+        <span class="rank">2</span>
+        <span class="name">Läderach FrischSchoggi Dubai milk</span>
+        <span class="flag">🇨🇭</span>
+      </a>
+      <a class="piece" href="https://nl.tonyschocolonely.com/en/products/filled-creamy-milk-chocolate-ganache" target="_blank" rel="noopener noreferrer">
+        <span class="rank">3</span>
+        <span class="name">Tony’s Chocolonely (filled ganache cream)</span>
+        <span class="flag">🇳🇱</span>
+      </a>
+      <a class="piece" href="https://www.toblerone.com" target="_blank" rel="noopener noreferrer">
+        <span class="rank">4</span>
+        <span class="name">Toblerone original</span>
+        <span class="flag">🇨🇭</span>
+      </a>
+      <a class="piece" href="https://www.cadbury.co.uk/products/twirl-2364?p=2364" target="_blank" rel="noopener noreferrer">
+        <span class="rank">5</span>
+        <span class="name">Cadbury Twirl</span>
+        <span class="flag">🇮🇪</span>
+      </a>
+      <a class="piece" href="https://us.tonyschocolonely.com/products/milk-chocolate-32" target="_blank" rel="noopener noreferrer">
+        <span class="rank">6</span>
+        <span class="name">Tony’s Chocolonely (milk chocolate)</span>
+        <span class="flag">🇳🇱</span>
+      </a>
+      <a class="piece" href="https://www.walmart.com/ip/ZXudoqV/10447806" target="_blank" rel="noopener noreferrer">
+        <span class="rank">7</span>
+        <span class="name">Cadbury Dairy Milk with almonds</span>
+        <span class="flag">🇬🇧</span>
+      </a>
+      <a class="piece" href="https://crumblcookies.com" target="_blank" rel="noopener noreferrer">
+        <span class="rank">8</span>
+        <span class="name">Crumbl cookie milk chocolate bits</span>
+        <span class="flag">🇺🇸</span>
+      </a>
+      <a class="piece" href="https://www.milka.com" target="_blank" rel="noopener noreferrer">
+        <span class="rank">9</span>
+        <span class="name">Milka Alpine Milk</span>
+        <span class="flag">🇩🇪 🇨🇭</span>
+      </a>
+      <a class="piece" href="https://www.lindt.com" target="_blank" rel="noopener noreferrer">
+        <span class="rank">10</span>
+        <span class="name">Lindt dark chocolate (85% cocoa)</span>
+        <span class="flag">🇨🇭</span>
+      </a>
+      <a class="piece" href="https://www.harrods.com/en-gb/p/harrods-dark-chocolate-collection-16-piece-selection-box-126g-000000000006814843" target="_blank" rel="noopener noreferrer">
+        <span class="rank">11</span>
+        <span class="name">Harrods dark chocolate collection</span>
+        <span class="flag">🇬🇧</span>
+      </a>
+      <a class="piece" href="https://www.ferrerorocher.com/us/en/our-products/chocolate-bars/milk-chocolate-bar" target="_blank" rel="noopener noreferrer">
+        <span class="rank">12</span>
+        <span class="name">Ferrero Rocher milk chocolate</span>
+        <span class="flag">🇮🇹</span>
+      </a>
+    </main>
+
+    <footer>&copy; 2025 Angel G. A. Prempeh</footer>
+  </div>
+</body>
+
+</html>
