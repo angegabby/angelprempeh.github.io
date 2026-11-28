@@ -299,7 +299,8 @@
     }
 
     /* long, thin bars get more width and a steeper tilt */
-    .photo.wide { max-width: 520px; transform: rotate(-12deg); }
+    .photo.wide { max-width: 480px; transform: rotate(-10deg); }
+    .art:has(.wide) { padding: 3.5rem 0; }
     /* upright shots stay upright and are capped by height */
     .photo.tall { width: auto; max-height: 300px; transform: none; }
     .photo.tall[src*="03."], .photo.tall[src*="07."] { transform: rotate(-6deg); }
@@ -343,7 +344,8 @@
       .band.flip .copy { order: 2; }
       .art-svg { max-width: 150px; }
       .photo { max-width: 160px; }
-      .photo.wide { max-width: none; width: 125%; transform: rotate(-18deg); }
+      .photo.wide { max-width: none; width: 108%; transform: rotate(-14deg); }
+      .art:has(.wide) { padding: 1.75rem 0; }
       .photo.tall { max-height: 150px; }
       .photo.card { max-width: 150px; border-radius: 14px; }
       .art { padding: 0.75rem 0; }
@@ -612,7 +614,7 @@
       </div>
     </section>
 
-    <section class="band dark " style="--band:#A88AD2" aria-label="Number 9: Milka Alpine Milk">
+    <section class="band dark " style="--band:#CFE3F2" aria-label="Number 9: Milka Alpine Milk">
       <span class="ghost" aria-hidden="true">9</span>
       <div class="band-inner">
         <div class="copy reveal">
@@ -625,7 +627,7 @@
           <svg class="art-svg" viewBox="-60 -40 424 472" aria-hidden="true">
   <defs>
     <filter id="sh9" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#000" flood-opacity="0.35"/></filter>
-    <linearGradient id="sl9" x1="0" x2="1"><stop offset="0" stop-color="#786397"/><stop offset="0.5" stop-color="#8875a3"/><stop offset="1" stop-color="#786397"/></linearGradient>
+    <linearGradient id="sl9" x1="0" x2="1"><stop offset="0" stop-color="#95a3ae"/><stop offset="0.5" stop-color="#a1aeb7"/><stop offset="1" stop-color="#95a3ae"/></linearGradient>
     <linearGradient id="fo9" x1="0" x2="1"><stop offset="0" stop-color="#d9d9d9"/><stop offset="0.35" stop-color="#ffffff"/><stop offset="0.7" stop-color="#bdbdbd"/><stop offset="1" stop-color="#eeeeee"/></linearGradient>
   </defs>
   <g transform="rotate(-10 152.0 196.0)" filter="url(#sh9)">
@@ -636,6 +638,7 @@
     <rect x="-10" y="203.84" width="324" height="10" rx="4" fill="#000" opacity="0.12"/>
   </g>
 </svg>
+          <img class="photo wide" src="images/chocolates/09.webp" alt="Milka Alpine Milk" loading="lazy">
         </div>
       </div>
     </section>
