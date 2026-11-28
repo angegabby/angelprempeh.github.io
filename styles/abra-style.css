@@ -523,3 +523,83 @@ footer p {
     text-decoration: none;
     color: inherit;
 }
+
+/* === FULL-WIDTH COLOR BANDS PER ENTRY ===
+   Each entry becomes its own full-width band (the background is stretched to the
+   screen edges while the content stays in the page column).
+   Current Projects: very light blues | Leadership & Service: light yellows
+   Activities: white | Publications: light greys */
+#projects   { --band-a: #F2F8FE; --band-b: #E6F1FC; --band-c: #DAEAFA; background: #F2F8FE; }
+#leadership { --band-a: #FFFBEB; --band-b: #FFF6D6; --band-c: #FFF1C2; background: #FFFBEB; }
+#activities { --band-a: #FFFFFF; --band-b: #FFFFFF; --band-c: #FFFFFF; background: #FFFFFF; }
+#publications { --band-a: #F7F7F8; --band-b: #EEEEF0; background: #F7F7F8; }
+
+#projects, #leadership, #activities, #publications { padding-bottom: 0; }
+
+#projects .project-card,
+#leadership .project-card,
+#activities .project-card {
+    --band: var(--band-a);
+    margin-top: 0 !important;
+    padding: 3rem 0;
+    border-radius: 0;
+    background: var(--band);
+    box-shadow: 0 0 0 100vmax var(--band);
+    clip-path: inset(0 -100vmax);
+}
+
+/* the wrapper links around some cards should not add gaps between bands */
+#projects .container > a,
+#leadership .container > a,
+#activities .container > a {
+    margin-top: 0 !important;
+}
+
+/* cycle three shades down each section (cards sit directly in the container or inside a link) */
+#projects .container > :nth-child(3n+1 of :is(.project-card, a)) .project-card,
+#projects .container > .project-card:nth-child(3n+1 of :is(.project-card, a)),
+#leadership .container > :nth-child(3n+1 of :is(.project-card, a)) .project-card,
+#leadership .container > .project-card:nth-child(3n+1 of :is(.project-card, a)) { --band: var(--band-a); }
+
+#projects .container > :nth-child(3n+2 of :is(.project-card, a)) .project-card,
+#projects .container > .project-card:nth-child(3n+2 of :is(.project-card, a)),
+#leadership .container > :nth-child(3n+2 of :is(.project-card, a)) .project-card,
+#leadership .container > .project-card:nth-child(3n+2 of :is(.project-card, a)) { --band: var(--band-b); }
+
+#projects .container > :nth-child(3n of :is(.project-card, a)) .project-card,
+#projects .container > .project-card:nth-child(3n of :is(.project-card, a)),
+#leadership .container > :nth-child(3n of :is(.project-card, a)) .project-card,
+#leadership .container > .project-card:nth-child(3n of :is(.project-card, a)) { --band: var(--band-c); }
+
+/* activities are all white, so a hairline separates them */
+#activities .project-card + .project-card,
+#activities .container > a + .project-card,
+#activities .project-card + a .project-card {
+    border-top: 1px solid var(--border-light);
+}
+
+/* the "show more" area keeps breathing room under the last project band */
+#projects .show-more-container { padding: 2.5rem 0 3rem; margin-top: 0; }
+#projects .extra-projects-list:not(.hidden) { padding-bottom: 3rem; }
+
+/* publications: each paper gets its own grey band */
+#publications .publication-card {
+    --band: var(--band-a);
+    padding: 1.75rem 0;
+    border-bottom: 0;
+    background: var(--band);
+    box-shadow: 0 0 0 100vmax var(--band);
+    clip-path: inset(0 -100vmax);
+}
+
+#publications .publication-card:nth-child(even) { --band: var(--band-b); }
+
+@media (max-width: 768px) {
+    #projects .project-card,
+    #leadership .project-card,
+    #activities .project-card {
+        padding: 2rem 0;
+    }
+
+    #publications .publication-card { padding: 1.3rem 0; }
+}
