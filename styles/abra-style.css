@@ -443,6 +443,11 @@ footer p {
         height: 220px;
     }
 
+    /* keep the name on one line without running past the screen edge */
+    .hero-name {
+        font-size: min(2.5rem, 8.5vw);
+    }
+
     .project-image img {
         height: 165px !important;
     }
@@ -622,8 +627,9 @@ footer p {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: -100vmax;
-    right: -100vmax;
+    /* stretch exactly to the screen edges; a larger offset makes iOS Safari treat the page as wider and allow zooming out */
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
     z-index: -1;
     background:
         radial-gradient(ellipse 40vw 140% at 30% 0%, rgba(212, 168, 90, 0.2), transparent 70%),
