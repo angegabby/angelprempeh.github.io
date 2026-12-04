@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Angel Agyemang Prempeh">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spinal. | Angel G. A. Prempeh</title>
+  <meta name="description" content="Spinal is a thin wearable strip that reads the curve of your spine and gives a gentle haptic buzz when your posture drifts. Built for surgeons, made for everyone. In development by Angel Prempeh through Sling Health MSU.">
+  <link rel="canonical" href="https://angelprempeh.com/spinal.html">
+  <meta property="og:title" content="Spinal. | Feel your posture before you feel the pain">
+  <meta property="og:description" content="A thin wearable that reads the curve of your spine and buzzes when your posture drifts. Built for surgeons, made for everyone.">
+  <meta property="og:image" content="https://angelprempeh.com/images/spinal-hero.jpg">
+  <meta name="theme-color" content="#0e1012">
+  <style>
+    :root {
+      --ink: #0e1012;
+      --graphite: #15181b;
+      --graphite-2: #1b1f23;
+      --text: #eef0f2;
+      --dim: #a5abb2;
+      --accent: #ff6a1a;
+      --light: #f4f4f2;
+      --dark-text: #15181b;
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--ink); scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; overflow-x: clip; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* top bar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.85rem 1.5rem; font-size: 0.85rem;
+      background: rgba(14, 16, 18, 0.6);
+      backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .topbar a { text-decoration: none; opacity: 0.85; }
+    .topbar a:hover { opacity: 1; }
+    .topbar .label { color: var(--dim); font-weight: 500; }
+
+    /* hero */
+    .hero {
+      padding: 7rem 0 4.5rem;
+      background:
+        radial-gradient(ellipse 55% 55% at 72% 45%, rgba(255, 106, 26, 0.16), transparent 70%),
+        linear-gradient(180deg, var(--graphite) 0%, var(--ink) 100%);
+    }
+    .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; }
+    .brand { font-size: clamp(3.2rem, 8vw, 5.6rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
+    .brand span { color: var(--accent); }
+    .hero h1 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); font-weight: 650; line-height: 1.12; letter-spacing: -0.03em; margin: 1.1rem 0 0.9rem; max-width: 18ch; }
+    .hero p { color: var(--dim); font-size: 1.12rem; line-height: 1.6; max-width: 36ch; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 1.8rem; }
+    .tags span { font-size: 0.85rem; padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); }
+    .btn {
+      display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px;
+      background: var(--accent); color: #111; font-weight: 600; text-decoration: none; transition: transform 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    /* image with a pulsing haptic ring on the hub */
+    .pulse-frame { position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+    .pulse-frame .ring {
+      position: absolute; left: var(--x); top: var(--y); width: 12%; aspect-ratio: 1; border-radius: 50%;
+      border: 2px solid var(--accent); transform: translate(-50%, -50%) scale(0.6); opacity: 0;
+      animation: buzz 1.6s ease-out infinite;
+    }
+    .pulse-frame .ring.r2 { animation-delay: 0.4s; }
+    .pulse-frame .ring.r3 { animation-delay: 0.8s; }
+    @keyframes buzz { 0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.6); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.4); } }
+
+    /* bands */
+    .band { padding: 5.5rem 0; }
+    .band.alt { background: var(--graphite-2); }
+    .band.light { background: var(--light); color: var(--dark-text); }
+    .band.light p { color: #4a5058; }
+    h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 1.1rem; }
+    .band p { font-size: 1.1rem; line-height: 1.65; color: var(--dim); max-width: 62ch; }
+    .center { text-align: center; }
+    .center p { margin-left: auto; margin-right: auto; }
+    .kicker { display: block; font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-bottom: 0.8rem; }
+
+    /* problem charts */
+    .charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 3rem auto 0; max-width: 940px; }
+    .donut { text-align: center; }
+    .donut svg { width: min(210px, 70%); height: auto; display: block; margin: 0 auto; transform: rotate(-90deg); }
+    .donut .track { fill: none; stroke: #e2e2de; stroke-width: 14; }
+    .donut .arc { fill: none; stroke: var(--accent); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 0 999; transition: stroke-dasharray 1.6s cubic-bezier(.2,.7,.2,1) 0.3s; }
+    .donut .ring { position: relative; }
+    .donut .val { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.04em; color: var(--dark-text); }
+    .donut h3 { margin-top: 1.1rem; font-size: 1.1rem; font-weight: 600; color: var(--dark-text); }
+    .donut p { margin: 0.4rem auto 0; max-width: 24ch; font-size: 0.98rem; line-height: 1.5; color: #4a5058; }
+    .scale { max-width: 940px; margin: 3.2rem auto 1.2rem; text-align: center; }
+    .scale b { display: block; font-size: clamp(3rem, 8vw, 5.2rem); font-weight: 700; letter-spacing: -0.05em; color: var(--dark-text); line-height: 1; }
+    .scale b span { color: var(--accent); }
+    .scale p { margin: 0.8rem auto 0; max-width: 40ch; font-size: 1.05rem; line-height: 1.55; color: #4a5058; }
+    .src { font-size: 0.8rem; color: #6b7179; margin-top: 0.4rem; }
+    .src a { color: inherit; }
+    .band p.src { font-size: 0.85rem; max-width: none; margin: 1.6rem auto 0; text-align: center; color: #6b7179; }
+
+    /* haptic */
+    .haptic { background: radial-gradient(ellipse 50% 60% at 30% 50%, rgba(255, 106, 26, 0.18), transparent 70%), var(--ink); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+    .row.flip .media { order: 2; }
+    .points { list-style: none; margin-top: 1.6rem; display: grid; gap: 0.9rem; }
+    .points li { display: flex; gap: 0.8rem; align-items: flex-start; font-size: 1.05rem; line-height: 1.5; color: var(--text); }
+    .points li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 0.45rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(255, 106, 26, 0.18); }
+
+    /* scroll story with live 3D */
+    .story { position: relative; background: radial-gradient(ellipse 60% 60% at 60% 45%, #23282d 0%, var(--ink) 70%); }
+    .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+    .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .stage .fallback { position: absolute; inset: 0; display: none; place-items: center; padding: 4rem 1.5rem; }
+    .stage .fallback img { max-height: 80vh; width: auto; border-radius: 22px; }
+    .stage.no3d .fallback { display: grid; }
+    .tag3d {
+      position: absolute; left: 0; top: 0; pointer-events: none; font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+      padding: 0.35rem 0.7rem; border-radius: 999px; background: rgba(14, 16, 18, 0.72); border: 1px solid rgba(255, 255, 255, 0.16);
+      opacity: 0; transition: opacity 0.3s ease; transform: translate(12px, -50%);
+    }
+    .tag3d.left { transform: translate(calc(-100% - 12px), -50%); }
+    .tag3d.left::before { left: auto; right: -12px; }
+    .tag3d::before { content: ""; position: absolute; left: -12px; top: 50%; width: 10px; height: 1px; background: rgba(255, 255, 255, 0.5); }
+    .panels { position: relative; margin-top: -100vh; margin-top: -100svh; z-index: 2; pointer-events: none; }
+    .panel { height: 120vh; display: flex; align-items: center; }
+    .panel .wrap { width: 100%; }
+    .panel .card {
+      pointer-events: auto; max-width: 380px; padding: 1.8rem; border-radius: 20px;
+      background: rgba(14, 16, 18, 0.66); border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .panel .card .n { color: var(--accent); font-weight: 700; font-size: 0.9rem; }
+    .panel .card h3 { color: var(--accent); font-size: 1.7rem; letter-spacing: -0.03em; margin: 0.4rem 0 0.6rem; line-height: 1.1; }
+    .panel .card p { color: var(--dim); font-size: 1.02rem; line-height: 1.6; }
+
+    /* audiences */
+    .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .duo .card { background: var(--graphite); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 22px; padding: 2.2rem; }
+    .duo h3 { font-size: 1.6rem; letter-spacing: -0.03em; margin-bottom: 0.7rem; }
+    .duo p { font-size: 1.04rem; }
+
+    .media img { border-radius: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+
+    /* faq */
+    .faq { max-width: 780px; margin: 2rem auto 0; }
+    details { border-bottom: 1px solid rgba(0, 0, 0, 0.1); padding: 1.2rem 0; }
+    summary { cursor: pointer; font-size: 1.15rem; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-weight: 500; font-size: 1.4rem; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { margin-top: 0.7rem; font-size: 1.02rem; }
+    .band.light a { color: var(--dark-text); font-weight: 600; }
+
+    footer { padding: 2.5rem 0 3rem; color: var(--dim); font-size: 0.85rem; text-align: center; line-height: 1.7; }
+    footer a { text-decoration: none; }
+
+    /* scroll motion, like the chocolate page */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) {
+      .hero { padding-top: 6rem; }
+      .hero .wrap, .row, .duo { grid-template-columns: 1fr; gap: 2rem; }
+      .row.flip .media { order: 0; }
+      .charts { grid-template-columns: 1fr; gap: 2.6rem; }
+      .donut svg { width: 160px; }
+      .band { padding: 4rem 0; }
+      .panel { align-items: flex-end; padding-bottom: 8vh; }
+      .panel .card { max-width: none; }
+      .reveal { transform: translateY(20px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .pulse-frame .ring { animation: none; opacity: 0.8; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <a href="index.html">← Angel G. A. Prempeh</a>
+    <span class="label">Spinal.</span>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="brand">Spinal<span>.</span></div>
+        <h1>Feel your posture before you feel the pain.</h1>
+        <p>A thin wearable strip that reads the curve of your spine and gives you a gentle buzz the moment your posture drifts. Built for surgeons. Made for everyone.</p>
+        <div class="tags"><span>Haptic feedback</span><span>Surgeons</span><span>Everyday wear</span></div>
+        <a class="btn" href="#inside">See how it works</a>
+      </div>
+      <div class="reveal">
+        <div class="pulse-frame" style="--x:47.9%;--y:47.6%">
+          <img src="images/spinal-hero.jpg" alt="Spinal sensor strip worn along the spine, with the hub buzzing">
+          <i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="band light">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="kicker">The problem</span>
+        <h2>Bad posture turns into pain.</h2>
+        <p>Surgeons spend hours bent over the operating table with their neck flexed and back rounded, and the strain builds case after case. The rest of us do a version of the same thing at desks, in cars and on our phones. Exoskeletons can support the back, but they are expensive and bulky, so few people ever use one.</p>
+      </div>
+      <div class="charts">
+        <div class="donut reveal" data-pct="60">
+          <div class="ring"><svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="50"/><circle class="arc" cx="60" cy="60" r="50"/></svg><div class="val">60%</div></div>
+          <h3>Neck pain</h3><p>of surgeons and interventionalists in a given year</p>
+        </div>
+        <div class="donut reveal" data-pct="49">
+          <div class="ring"><svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="50"/><circle class="arc" cx="60" cy="60" r="50"/></svg><div class="val">49%</div></div>
+          <h3>Back pain</h3><p>of surgeons and interventionalists in a given year</p>
+        </div>
+        <div class="donut reveal" data-pct="12.5">
+          <div class="ring"><svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="50"/><circle class="arc" cx="60" cy="60" r="50"/></svg><div class="val">1 in 8</div></div>
+          <h3>Time away</h3><p>of those with a work-related disorder need leave, practice changes or early retirement</p>
+        </div>
+      </div>
+      <div class="scale reveal"><b>619M<span>.</span></b><p>People worldwide live with low back pain, the leading cause of disability.</p></div>
+      <p class="src center reveal">Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/29282463" target="_blank" rel="noopener">Epstein et al., JAMA Surgery 2018</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/low-back-pain" target="_blank" rel="noopener">World Health Organization</a></p>
+    </div>
+  </section>
+
+  <section class="band haptic">
+    <div class="wrap row">
+      <div class="media reveal">
+        <div class="pulse-frame" style="--x:53.5%;--y:41.2%">
+          <img src="images/spinal-alert.jpg" alt="Spinal buzzing on the upper back as the torso bends forward">
+          <i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="kicker">Haptic feedback</span>
+        <h2>A gentle buzz when you slouch.</h2>
+        <p>Round your back for too long and the hub buzzes. Sit up and it stops.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="inside" aria-label="How Spinal works, in three steps">
+    <div class="stage" id="stage">
+      <canvas id="cv" aria-label="3D model of Spinal on the back"></canvas>
+      <div class="fallback"><img src="images/spinal-hero.jpg" alt="Spinal on the back"></div>
+      <span class="tag3d left" data-k="hub">Haptic hub</span>
+      <span class="tag3d" data-k="batt">Rechargeable battery</span>
+      <span class="tag3d" data-k="node">Motion sensor</span>
+      <span class="tag3d" data-k="strip">Flexible strip</span>
+      <span class="tag3d" data-k="tape">Skin-friendly tape sleeve</span>
+    </div>
+    <div class="panels">
+      <div class="panel"><div class="wrap"><div class="card">
+        <h3>Thin enough to forget</h3>
+        <p>A slim strip runs along your spine under your clothes, from the base of your neck to your low back. Three motion sensors read the curve of your upper and lower back.</p>
+      </div></div></div>
+      <div class="panel"><div class="wrap"><div class="card">
+        <h3>Built in layers</h3>
+        <p>A skin-friendly tape sleeve holds the strip in place for days. The strip slides out at night to charge. The hub holds the battery and the motor that makes the buzz.</p>
+      </div></div></div>
+      <div class="panel"><div class="wrap"><div class="card">
+        <h3>Feel the nudge</h3>
+        <p>Calibrate once while standing tall. When your back rounds and stays there, the hub buzzes. Reset your posture and it stops.</p>
+      </div></div></div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="kicker">Who it's for</span>
+        <h2>Built in the OR. Made for every day.</h2>
+      </div>
+      <div class="duo">
+        <div class="card reveal">
+          <h3>In the operating room</h3>
+          <p>Long cases, loupes and headlights pull surgeons into the same bent posture for hours. Spinal gives surgeons, residents and OR teams a signal they can feel without breaking focus.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Everyday life</h3>
+          <p>Desks, laptops, long drives and phones do the same thing to everyone else. Spinal works the same way at a desk as it does in the OR, for anyone who wants to look after their back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap row flip">
+      <div class="media reveal">
+        <img src="images/protecting-surgeons-back.png" alt="Biomechanical model of a surgeon's lumbar spine while leaning over the operating field" style="background:#fff;">
+      </div>
+      <div class="reveal">
+        <span class="kicker">The science</span>
+        <h2>Built on our research.</h2>
+        <p>Spinal grows out of our work on the surgeon's back. We built a biomechanical model of surgical postures to measure how load on the lumbar spine adds up over long cases. Spinal takes that idea out of the lab and puts it on your back.</p>
+        <p style="margin-top:1rem;"><a href="protecting-the-surgeons-back.html" style="color:var(--accent);text-decoration:none;font-weight:600;">See the exoskeleton study →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt center">
+    <div class="wrap reveal">
+      <span class="kicker">Where we are</span>
+      <h2>In development</h2>
+      <p>We are building the first working prototype through Sling Health MSU and plan to test it with surgeons and residents first.</p>
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="wrap">
+      <h2 class="center reveal">Questions</h2>
+      <div class="faq reveal">
+        <details>
+          <summary>Who is Spinal for?</summary>
+          <p>Surgeons, residents and OR teams first. Then anyone who spends long hours at a desk, a bench or a bedside and wants to protect their back.</p>
+        </details>
+        <details>
+          <summary>How does it tell me to fix my posture?</summary>
+          <p>With a gentle buzz on your back. You never have to look at a screen. The app is for looking back at your day afterward.</p>
+        </details>
+        <details>
+          <summary>How does it compare to an exoskeleton?</summary>
+          <p>An exoskeleton supports your back with a frame worn over your body. Spinal is a thin strip that tracks your posture and nudges you to correct it, at a fraction of the cost.</p>
+        </details>
+        <details>
+          <summary>Can I try one?</summary>
+          <p>Spinal is still a prototype. If you want to try it, or share how your back feels after long days, email <a href="mailto:prempehresearch@gmail.com">prempehresearch@gmail.com</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Spinal is in development and is not a medical device.</p>
+      <p>&copy; 2026 Angel Gabriel Agyemang Prempeh (Angel G. A. Prempeh) · <a href="index.html">angelprempeh.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); }
+      else {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+        }, { threshold: 0.15 });
+        els.forEach(e => io.observe(e));
+      }
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+  <script>
+  {
+    const stage = document.getElementById('stage'), cv = document.getElementById('cv');
+    let R = null;
+    try { if (window.THREE) R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { R = null; }
+    if (!R) { stage.classList.add('no3d'); }
+    else {
+      R.setPixelRatio(Math.min(devicePixelRatio, 2));
+      R.outputEncoding = THREE.sRGBEncoding;
+      R.toneMapping = THREE.ACESFilmicToneMapping;
+      R.toneMappingExposure = 0.95;
+      R.physicallyCorrectLights = true;
+      R.shadowMap.enabled = true;
+      R.shadowMap.type = THREE.PCFSoftShadowMap;
+      R.setClearColor(0, 0);
+
+      const scene = new THREE.Scene();
+      if (THREE.RoomEnvironment) {
+        const pm = new THREE.PMREMGenerator(R);
+        scene.environment = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+      }
+      const cam = new THREE.PerspectiveCamera(30, 1, 1, 3000);
+      const STILL = location.search.indexOf('still') > -1;
+      let NARROW = false;
+      const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(60, 110, 90); key.castShadow = true;
+      key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -60, right: 60, top: 80, bottom: -30, near: 10, far: 400 }); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.06; key.shadow.radius = 6;
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0xffd9c2, 1.4); rim.position.set(-80, 60, -100); scene.add(rim);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x30343a, 0.5));
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.35 }));
+      ground.rotation.x = -Math.PI / 2; ground.position.y = -9; ground.receiveShadow = true; scene.add(ground);
+
+      // tape weave texture
+      const tc = document.createElement('canvas'); tc.width = tc.height = 128; const tx = tc.getContext('2d');
+      tx.fillStyle = '#808080'; tx.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 128; i += 4) { tx.fillStyle = i % 8 ? '#8a8a8a' : '#767676'; tx.fillRect(i, 0, 2, 128); tx.fillRect(0, i, 128, 1); }
+      const weave = new THREE.CanvasTexture(tc); weave.wrapS = weave.wrapT = THREE.RepeatWrapping; weave.repeat.set(2, 24);
+
+      const P = (c, o = {}) => new THREE.MeshPhysicalMaterial(Object.assign({ color: c, roughness: 0.5, metalness: 0 }, o));
+      const mat = {
+        body: P(0xdedad4, { roughness: 0.62, clearcoat: 0.12, clearcoatRoughness: 0.6 }),
+        strip: P(0x2a2d32, { roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35, side: THREE.DoubleSide }),
+        trace: P(0xb87333, { metalness: 1, roughness: 0.32 }),
+        tape: P(0xdcd2c4, { roughness: 0.95, bumpMap: weave, bumpScale: 0.02, side: THREE.DoubleSide }),
+        pod: P(0x1a1c20, { roughness: 0.28, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.18 }),
+        base: P(0x2e3136, { roughness: 0.5 }),
+        batt: P(0xc8ccd2, { metalness: 0.9, roughness: 0.22 }),
+        pcb: P(0x1d5a3d, { roughness: 0.45, clearcoat: 0.5 }),
+        motor: P(0x9a9ea5, { metalness: 0.85, roughness: 0.3 }),
+        led: new THREE.MeshBasicMaterial({ color: 0xdfe8e2 }),
+        ring: new THREE.MeshBasicMaterial({ color: 0xff6a1a, transparent: true, opacity: 0, depthWrite: false })
+      };
+
+      const V = (x, y, z) => new THREE.Vector3(x, y, z), X = V(1, 0, 0), D = Math.PI / 180;
+      const BASE = [[50, -2.2], [46, -.6], [40, 1], [33, 1.9], [26, 1.6], [18, .3], [10, -.9], [3, -.6], [-3, .2], [-8, .6]];
+      const bump = (y, c, w) => Math.exp(-(((y - c) / w) ** 2));
+      function spine(s) {
+        return new THREE.CatmullRomCurve3(BASE.map(([y, z]) => {
+          z += s * 2.4 * bump(y, 32, 9) + s * 1.1 * bump(y, 9, 6);
+          const f = Math.max(0, (y + 8) / 58), a = -s * 20 * D * f, yy = y + 8;
+          return V(0, yy * Math.cos(a) - z * Math.sin(a) - 8, yy * Math.sin(a) + z * Math.cos(a));
+        }), false, 'centripetal');
+      }
+      function frame(c, u) { const p = c.getPointAt(u), t = c.getTangentAt(u), n = t.clone().cross(X).normalize(), up = n.clone().cross(X).normalize(); return { p, n, up }; }
+      const c0 = spine(0);
+      function uAtY(y) { let b = 0, e = 1e9; for (let i = 0; i <= 600; i++) { const d = Math.abs(c0.getPointAt(i / 600).y - y); if (d < e) { e = d; b = i / 600; } } return b; }
+      const U = { top: uAtY(48), c7: uAtY(46), t8: uAtY(26.5), l3: uAtY(4), bot: uAtY(-.5) };
+
+      function ribbon(c, u0, u1, w, off, th, seg = 70) {
+        const Pp = [], I = [], UV = [], F = [[[-1, 1], [1, 1]], [[1, 1], [1, 0]], [[1, 0], [-1, 0]], [[-1, 0], [-1, 1]]];
+        const fr = []; for (let i = 0; i <= seg; i++) fr.push(frame(c, u0 + (u1 - u0) * i / seg));
+        F.forEach(([a, b]) => {
+          const s0 = Pp.length / 3;
+          fr.forEach((f, i) => { [a, b].forEach(([sx, l], j) => { const q = f.p.clone().addScaledVector(X, sx * w / 2).addScaledVector(f.n, off + l * th); Pp.push(q.x, q.y, q.z); UV.push(j, i / seg); }); });
+          for (let i = 0; i < seg; i++) { const k = s0 + i * 2; I.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
+        });
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); g.setIndex(I); g.computeVertexNormals(); return g;
+      }
+      const PROF = [[0, 5, 4.6], [.05, 15, 8], [.11, 19.5, 10], [.3, 18, 11], [.55, 15, 9.5], [.75, 14.5, 9], [.9, 16.5, 9.5], [1, 17, 9.5]];
+      function prof(u) { for (let i = 1; i < PROF.length; i++) if (u <= PROF[i][0]) { const [a, w0, d0] = PROF[i - 1], [b, w1, d1] = PROF[i], k = (u - a) / (b - a), sk = k * k * (3 - 2 * k); return [w0 + (w1 - w0) * sk, d0 + (d1 - d0) * sk]; } return [17, 9.5]; }
+      function torso(c) {
+        const N = 90, S = 64, Pp = [], I = [];
+        for (let i = 0; i <= N; i++) { const u = i / N, f = frame(c, u), [w, d] = prof(u); for (let j = 0; j <= S; j++) { const a = j / S * 2 * Math.PI, ca = Math.cos(a), sa = Math.sin(a); const q = f.p.clone().addScaledVector(X, w * Math.sign(ca) * Math.pow(Math.abs(ca), 0.85)).addScaledVector(f.n, d * (sa - 1) - 0.04); Pp.push(q.x, q.y, q.z); } }
+        for (let i = 0; i < N; i++) for (let j = 0; j < S; j++) { const a = i * (S + 1) + j, b = a + S + 1; I.push(a, b, a + 1, a + 1, b, b + 1); }
+        [[0, 1], [N, -1]].forEach(([i, dir]) => { const f = frame(c, i / N), [w, d] = prof(i / N), ctr = f.p.clone().addScaledVector(f.n, -d); const ci = Pp.length / 3; Pp.push(ctr.x, ctr.y, ctr.z); for (let j = 0; j < S; j++) { const a = i * (S + 1) + j; dir > 0 ? I.push(ci, a + 1, a) : I.push(ci, a, a + 1); } });
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
+      }
+      function rbox(w, h, d, r) {
+        const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+        s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+        const b = Math.min(.14, d / 3), g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b * .85, bevelSegments: 5, curveSegments: 14 }); g.translate(0, 0, b); return g;
+      }
+      const shadowy = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+
+      const body = shadowy(new THREE.Mesh(new THREE.BufferGeometry(), mat.body)); scene.add(body);
+      const neck = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(4.6, 5.4, 1, 40, 1, false).translate(0, .5, 0), mat.body)); scene.add(neck);
+      const head = shadowy(new THREE.Mesh(new THREE.SphereGeometry(9, 48, 32), mat.body)); head.scale.set(.82, 1, .95); scene.add(head);
+      const tapeM = shadowy(new THREE.Mesh(new THREE.BufferGeometry(), mat.tape)); scene.add(tapeM);
+      const stripM = shadowy(new THREE.Mesh(new THREE.BufferGeometry(), mat.strip)); scene.add(stripM);
+      const traceM = new THREE.Mesh(new THREE.BufferGeometry(), mat.trace); scene.add(traceM);
+      function pod() { const g = new THREE.Group(); g.add(shadowy(new THREE.Mesh(rbox(2.4, 2.4, .65, .55), mat.pod))); const dot = new THREE.Mesh(new THREE.CircleGeometry(.14, 24), mat.led); dot.position.set(0, .62, .66); g.add(dot); scene.add(g); return g; }
+      const c7 = pod(), l3 = pod();
+      const hub = new THREE.Group(), hp = {};
+      hp.base = shadowy(new THREE.Mesh(rbox(4, 5.6, .42, .85), mat.base));
+      hp.batt = shadowy(new THREE.Mesh(rbox(3, 3.3, .42, .3), mat.batt)); hp.batt.position.y = -.8;
+      hp.pcb = shadowy(new THREE.Mesh(rbox(3.6, 5, .12, .5), mat.pcb));
+      hp.mot = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, .3, 40).rotateX(Math.PI / 2).translate(0, 0, .15), mat.motor)); hp.mot.position.y = 1.6;
+      hp.lid = shadowy(new THREE.Mesh(rbox(4, 5.6, .55, .85), mat.pod));
+      const led = new THREE.Mesh(new THREE.CircleGeometry(.2, 28), mat.led); led.position.set(0, 2.2, .56); hp.lid.add(led);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(3.6, .09, 10, 72), mat.ring);
+      Object.values(hp).forEach(m => hub.add(m)); hub.add(ring); scene.add(hub);
+
+      function place(g, f, off) { g.position.copy(f.p).addScaledVector(f.n, off); g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, f.up, f.n)); }
+      let curve = c0, lastKey = '';
+      function build(s, e) {
+        const k = s.toFixed(3) + '|' + e.toFixed(3); if (k === lastKey) return; lastKey = k;
+        const c = curve = spine(s);
+        body.geometry.dispose(); body.geometry = torso(c);
+        const so = .07 + e * 2.2;
+        tapeM.geometry.dispose(); tapeM.geometry = ribbon(c, U.top - .012, U.bot + .012, 5, .01, .05);
+        stripM.geometry.dispose(); stripM.geometry = ribbon(c, U.top, U.bot, 2.8, so, .16);
+        traceM.geometry.dispose(); traceM.geometry = ribbon(c, U.top + .01, U.bot - .01, .3, so + .165, .02);
+        const pf = so + .18, fc = frame(c, U.c7), ft = frame(c, U.t8), fl = frame(c, U.l3);
+        place(c7, fc, pf + e * 1.6); place(l3, fl, pf + e * 1.6); place(hub, ft, pf + e * 1.6);
+        hp.batt.position.z = .05 + e * 2.1; hp.pcb.position.z = .18 + e * 3.8; hp.mot.position.z = .2 + e * 4.9; hp.lid.position.z = .42 + e * 6.4; ring.position.z = hp.lid.position.z + .6;
+        const f0 = frame(c, 0), q = new THREE.Quaternion().setFromAxisAngle(X, -s * 34 * D), up = f0.up.clone().applyQuaternion(q), nn = f0.n.clone().applyQuaternion(q);
+        const nb = f0.p.clone().addScaledVector(f0.n, -4.4).addScaledVector(f0.up, -1.5);
+        neck.position.copy(nb); neck.quaternion.setFromUnitVectors(V(0, 1, 0), up); neck.scale.y = 9.5;
+        head.position.copy(nb).addScaledVector(up, 15.5).addScaledVector(nn, -1.2); head.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, up, nn));
+      }
+
+      // camera keys for the three steps
+      const K = [
+        { p: V(104, 52, 138), t: V(0, 24, 0) },
+        { p: V(70, 36, 58), t: V(0, 26, 4) },
+        { p: V(146, 50, 84), t: V(0, 21, 0) }
+      ];
+      const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+      const tags = [...document.querySelectorAll('.tag3d')];
+      const tagPos = {
+        hub: () => hp.lid.getWorldPosition(new THREE.Vector3()),
+        batt: () => hp.batt.getWorldPosition(new THREE.Vector3()),
+        node: () => c7.getWorldPosition(new THREE.Vector3()),
+        strip: () => frame(curve, (U.t8 + U.l3) / 2).p.clone().addScaledVector(frame(curve, (U.t8 + U.l3) / 2).n, 2.4),
+        tape: () => frame(curve, U.bot - .02).p
+      };
+
+      function size() {
+        const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < 860 ? 42 : 30;
+        if (STILL) cam.clearViewOffset(); else if (w >= 860) cam.setViewOffset(w, h, -w * 0.13, 0, w, h); else cam.setViewOffset(w, h, w * 0.08, h * 0.17, w, h);
+        NARROW = w < 860;
+        cam.updateProjectionMatrix();
+      }
+      new ResizeObserver(size).observe(stage); size();
+
+      const story = document.getElementById('inside');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let visible = true;
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '200px' }).observe(story);
+
+      const tmpP = new THREE.Vector3(), tmpT = new THREE.Vector3();
+      function loop(now) {
+        requestAnimationFrame(loop);
+        if (!visible) return;
+        const r = story.getBoundingClientRect(), span = r.height - innerHeight;
+        const p = Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
+        const e = sm(0.3, 0.5, p) * (1 - sm(0.62, 0.74, p));
+        const s = sm(0.72, 0.9, p) * 0.85;
+        build(s, e);
+        const a = sm(0.25, 0.48, p), b = sm(0.6, 0.85, p);
+        tmpP.copy(K[0].p).lerp(K[1].p, a).lerp(K[2].p, b); tmpT.copy(K[0].t).lerp(K[1].t, a).lerp(K[2].t, b);
+        if (NARROW) tmpP.sub(tmpT).multiplyScalar(1.32).add(tmpT);
+        const sway = reduce ? 0 : Math.sin(now / 4000) * 4;
+        cam.position.set(tmpP.x + sway, tmpP.y, tmpP.z); cam.lookAt(tmpT);
+        const alert = s > 0.55;
+        mat.led.color.set(alert ? 0xff6a1a : 0xdfe8e2);
+        if (alert && !reduce) { const k = (now / 650) % 1; mat.ring.opacity = 0.95 * (1 - k); ring.scale.setScalar(0.9 + k * 0.7); } else { mat.ring.opacity = alert ? 0.8 : 0; ring.scale.setScalar(1); }
+        R.render(scene, cam);
+        const showTags = e > 0.6, W = stage.clientWidth, H = stage.clientHeight;
+        tags.forEach(el => {
+          if (!showTags) { el.style.opacity = 0; return; }
+          const v = tagPos[el.dataset.k]().project(cam);
+          el.style.left = ((v.x + 1) / 2 * W) + 'px'; el.style.top = ((1 - v.y) / 2 * H) + 'px'; el.style.opacity = 1;
+        });
+      }
+      requestAnimationFrame(loop);
+      window.__spinalHub = () => { const v = hp.lid.getWorldPosition(new THREE.Vector3()).project(cam); return [(v.x + 1) / 2, (1 - v.y) / 2]; };
+    }
+  }
+  </script>
+<script>
+(function(){var C=2*Math.PI*50;function fill(el){var a=el.querySelector('.arc');a.style.strokeDasharray=(C*el.dataset.pct/100)+' '+C;}
+var ds=document.querySelectorAll('.donut');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){ds.forEach(fill);return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fill(e.target);io.unobserve(e.target);}});},{threshold:0.35});ds.forEach(function(d){io.observe(d);});})();
+</script>
+</body>
+
+</html>
