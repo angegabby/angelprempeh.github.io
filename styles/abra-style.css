@@ -649,3 +649,116 @@ footer p {
 @media (max-width: 768px) {
     #activities .project-image img.winn-photo { height: auto !important; }
 }
+
+/* ==========================================
+   COMPACT BANDS (Dec 2026)
+   Tighter spacing like the chocolate page, smooth color flow, scroll reveal
+   ========================================== */
+
+/* header: name on the left, links on the right, so they never overlap */
+@media (min-width: 769px) {
+    .site-title { position: static; transform: none; }
+}
+
+/* hero keeps the full-size photo, with less empty space around it */
+.hero { padding: 6.5rem 0 1rem; }
+.hero-photo { margin-bottom: 1.25rem; }
+.social-links { margin-top: 1rem; }
+
+/* About Me sits right under the hero, in the same white band */
+section.hero, section.about { background: var(--bg-light); }
+section.about { padding: 1.5rem 0 3rem; }
+.about h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.75rem; }
+.about p { font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.7; max-width: 900px; }
+
+/* section titles: smaller and closer to their bands */
+#projects, #leadership, #activities, #publications, #outside-medicine { padding-top: 2.25rem; }
+#projects h2, #leadership h2, #activities h2, #publications h2, #outside-medicine h2 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    margin-bottom: 1.25rem;
+}
+
+/* bands: shorter, image left at one fixed height, text right */
+#projects .project-card,
+#leadership .project-card,
+#activities .project-card {
+    grid-template-columns: 5fr 7fr;
+    gap: 2.5rem;
+    padding: 1.75rem 0;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+#projects .project-image img,
+#leadership .project-image img,
+#activities .project-image img {
+    height: 250px !important;
+    aspect-ratio: auto !important;
+}
+#activities .project-image img.winn-photo { object-position: center 35% !important; }
+.project-content h4 { font-size: clamp(1.25rem, 2vw, 1.6rem); margin-bottom: 0.5rem; }
+.project-content p { font-size: clamp(1.02rem, 1.4vw, 1.2rem); line-height: 1.6; }
+
+/* colors now flow smoothly band to band (set in the page script), so no hairlines */
+#activities .project-card + .project-card,
+#activities .container > a + .project-card,
+#activities .project-card + a .project-card { border-top: 0; }
+
+#projects .show-more-container { padding: 1.5rem 0 2rem; }
+#publications .publication-card { padding: 1.25rem 0; }
+#outside-medicine .chocolate-card { padding: 2.25rem 0; }
+
+/* scroll reveal, like the chocolate page: text rises in first, the image follows */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.project-image.reveal { transition-delay: 0.12s; }
+
+@media (max-width: 768px) {
+    #projects .project-card,
+    #leadership .project-card,
+    #activities .project-card { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem 0; }
+    #projects .project-image img,
+    #leadership .project-image img,
+    #activities .project-image img { height: 200px !important; }
+    .hero { padding: 5.5rem 0 0.75rem; }
+    .reveal { transform: translateY(20px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* pictures: rounded corners, no hard edges, soft shadow */
+#projects .project-image img,
+#leadership .project-image img,
+#activities .project-image img {
+    border-radius: 16px !important;
+    border: 0;
+    box-shadow: 0 8px 22px rgba(15, 30, 60, 0.12);
+}
+#leadership .project-image img[src*="sling-health"] { background: #fff; }
+#projects .project-image img[src*="gun-violence"] { object-fit: cover !important; }
+
+/* publications: use the full band width instead of a narrow middle column */
+#publications .publications-grid { max-width: 1200px; }
+#publications .publication-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    grid-template-areas: "title meta" "authors link";
+    column-gap: 3rem;
+    row-gap: 0.35rem;
+    align-items: start;
+}
+#publications .publication-card h4 { grid-area: title; font-size: clamp(1.1rem, 1.5vw, 1.3rem); margin: 0; }
+#publications .publication-card .journal { grid-area: meta; text-align: right; margin: 0.15rem 0 0; font-size: 0.95rem; }
+#publications .publication-card .description { grid-area: authors; margin: 0; font-size: 0.98rem; }
+#publications .publication-card .pub-link { grid-area: link; justify-self: end; align-self: end; }
+
+@media (max-width: 768px) {
+    #publications .publication-card {
+        grid-template-columns: 1fr;
+        grid-template-areas: "title" "meta" "authors" "link";
+    }
+    #publications .publication-card .journal { text-align: left; }
+    #publications .publication-card .pub-link { justify-self: start; }
+}

@@ -106,7 +106,7 @@
 
 
   <!-- Styles -->
-  <link rel="stylesheet" href="styles/abra-style.css?v=20261129a">
+  <link rel="stylesheet" href="styles/abra-style.css?v=20261203a">
 </head>
 
 <body>
@@ -171,7 +171,7 @@
   <section id="about" class="about">
     <div class="container">
       <h2>About Me</h2>
-      <p>I am a medical student at Michigan State University pursuing orthopedic surgery with research interests in health equity, public health and AI-driven clinical decision support. I co-founded Mobilize Africa, a non profit which delivers medical and educational resources to underserved communities across Africa. I'm open to research collaborations and development partnerships. Feel free to reach out via email!</p>
+      <p>I am a medical student at Michigan State University pursuing orthopedic surgery with research interests in health equity, public health and machine learning in surgery. I co-founded Mobilize Africa, a nonprofit which delivers medical and educational resources to underserved communities across Africa. I'm open to research collaborations and development partnerships. Feel free to reach out via email!</p>
     </div>
   </section>
 
@@ -183,42 +183,41 @@
       <!-- Protecting the Surgeon's Back -->
       <a href="protecting-the-surgeons-back.html" style="text-decoration: none; color: inherit; display: block;">
         <div class="project-card">
-          <div class="project-image">
+          <div class="project-image reveal">
             <img src="images/protecting-surgeons-back.png" alt="Anatomical illustration of a surgeon's lumbar spine while leaning over the operating field" style="height: 460px; object-fit: contain; background: #fff;">
           </div>
-          <div class="project-content">
+          <div class="project-content reveal">
             <h4>Protecting the Surgeon's Back</h4>
-            <p>Orthopedic surgery is among the most ergonomically grueling specialties, and the toll shows up as chronic back problems in orthopedic surgeons. Back-support exoskeletons have been proposed to help, but evidence for how well they actually work is limited. We built a detailed biomechanical model to put that question to the test.</p>
+            <p>Orthopedic surgery is one of the most physically demanding specialties, and many surgeons end up with chronic back pain. Back-support exoskeletons have been proposed to help, yet there is little evidence on how well they work. We built a detailed biomechanical model to put them to the test.</p>
             <span class="pub-link">Calculate Your Load Savings →</span>
           </div>
         </div>
       </a>
 
       <!-- ClearCard Project -->
-      <a href="clearcard.html" style="text-decoration: none; color: inherit; display: block; margin-top: 2rem;">
+      <div class="clearcard-wrap">
         <div class="project-card">
-          <div class="project-image">
+          <div class="project-image reveal">
             <img src="images/clearcard-hero.jpg" alt="ClearCard: AI-Powered Surgical Preference Card Optimization">
           </div>
-          <div class="project-content">
+          <div class="project-content reveal">
             <h4 style="color: var(--gold); margin-bottom: 0.25rem;">ClearCard</h4>
-            <h5 style="font-size: 1.25rem; color: var(--navy); margin-bottom: 1.5rem; font-weight: 500;">An AI-powered surgical preference card optimization</h5>
-            <p>An AI-powered platform that identifies waste in surgeon preference cards by analyzing how surgeons actually operate, generating updated recommendations with cost savings estimates to tackle a $5 billion healthcare problem.</p>
-            <span class="pub-link">Read Full Write-Up →</span>
+            <p>Operating rooms open supplies that never get used, and outdated surgeon preference cards are a big reason why. ClearCard analyzes how surgeons actually operate, flags items they rarely use, and generates updated cards with cost savings estimates to tackle a $5 billion healthcare problem. We built it as finalists in the inaugural <a href="https://www.mdplus.community/programs/catalyst" target="_blank" rel="noopener noreferrer" class="pub-link" style="display:inline;font-size:inherit;">MD+ Catalyst Fellowship</a> and are in talks with surgery centers to pilot it.</p>
+            <a href="clearcard.html" class="pub-link">Read Full Write-Up →</a>
           </div>
         </div>
-      </a>
+      </div>
 
       <!-- Achilles Tendon in the NFL Project -->
       <a href="https://www.tandfonline.com/doi/full/10.1080/00913847.2026.2682120#abstract" target="_blank" style="text-decoration: none; color: inherit; display: block; margin-top: 2rem;">
         <div class="project-card">
-          <div class="project-image">
+          <div class="project-image reveal">
             <img src="images/achilles-nfl-new.jpg" alt="Achilles Tendon in the NFL" style="height: 400px; object-fit: contain; background: #000; border-radius: 8px;">
           </div>
-          <div class="project-content">
+          <div class="project-content reveal">
             <h4>Impact of Achilles Tendon Ruptures in the NFL</h4>
-            <p>What is the cost to performance of an achilles tendon tear among NFL players? We take a look at this by matching injured players to uninjured controls to answer the question.</p>
-            <span class="pub-link">Read publication at..</span>
+            <p>What does an Achilles tendon tear cost an NFL player in performance? We matched injured players to uninjured controls to measure how a rupture changes a player's output on the field.</p>
+            <span class="pub-link">Read the Publication →</span>
           </div>
         </div>
       </a>
@@ -226,12 +225,12 @@
       <!-- Geographic Access to Orthobiologic Trials -->
       <a href="ortho_sdoh_dashboard/dist/index.html" target="_blank" style="text-decoration: none; color: inherit; display: block; margin-top: 2rem;">
         <div class="project-card">
-          <div class="project-image">
+          <div class="project-image reveal">
             <img src="images/ortho-trials-map.png" alt="Geographic Access to Orthobiologic Trials" style="height: 350px; object-fit: cover; background: #fff; border-radius: 8px;">
           </div>
-          <div class="project-content">
+          <div class="project-content reveal">
             <h4>Geographic Access to Orthobiologic Trials</h4>
-            <p>We're investigating whether orthobiologic trials show geographic clustering that could limit evidence generalizability. When treatments are validated only in selective populations, questions arise about whether that evidence applies broadly to diverse patients. Our interactive map allows you to explore geographic access to orthobiologic trials and assess trial availability in your community.</p>
+            <p>Orthobiologic treatments like PRP and stem cell injections are growing fast, and the trials behind them may cluster in certain regions. When evidence comes from a narrow group of patients, it may not apply to everyone. Our interactive map shows where these trials are and how accessible they are from your community.</p>
             <span class="pub-link">Explore the Interactive Map →</span>
           </div>
         </div>
@@ -239,27 +238,23 @@
 
       <!-- Project 1 -->
       <div class="project-card" style="margin-top: 2rem;">
-        <div class="project-image">
+        <div class="project-image reveal">
           <img src="images/operating-room.jpg" alt="Machine Learning in Surgical Care">
         </div>
-        <div class="project-content">
+        <div class="project-content reveal">
           <h4>Machine Learning & Deep Learning in Surgical Care</h4>
-          <p>In this project we're looking at how we can use advanced computational methods on clinical datasets to
-            identify early predictors of postoperative complications. The goal is to improve risk stratification and
-            decision-making in surgical care.</p>
+          <p>In this project we're looking at how we can use advanced computational methods on clinical datasets to identify early predictors of postoperative complications. The goal is to improve risk stratification and decision-making in surgical care.</p>
         </div>
       </div>
 
       <!-- Project 2 -->
       <div class="project-card" style="margin-top: 2rem;">
-        <div class="project-image">
+        <div class="project-image reveal">
           <img src="images/gun-violence-new.jpg" alt="Gun Violence Clustering" style="height: 350px; object-fit: contain; background: transparent;">
         </div>
-        <div class="project-content">
+        <div class="project-content reveal">
           <h4>Spatial-Temporal Clustering of Gun Violence in Detroit: A Non-Parametric Analysis</h4>
-          <p>What if gun violence spread like a disease? If so, could we track its spread, identify trigger points, and
-            intervene at the right place and time? This work uses spatial and temporal modeling of public data to study
-            how gun violence clusters and how those patterns can guide targeted prevention strategies.</p>
+          <p>What if gun violence spread like a disease? If so, we could track its spread, find trigger points and step in at the right place and time. This work uses spatial and temporal modeling of public data to study how gun violence clusters in Detroit and how those patterns can guide prevention.</p>
         </div>
       </div>
 
@@ -287,43 +282,37 @@
     <div class="container">
       <h2>Leadership & Service</h2>
       <div class="project-card">
-        <div class="project-image">
+        <div class="project-image reveal">
           <img src="images/mobilize-africa-students.jpg" alt="Mobilize Africa">
         </div>
-        <div class="project-content">
+        <div class="project-content reveal">
           <h4>Mobilize Africa</h4>
-          <p>Co-founded nonprofit that delivers medical and educational supplies to schools and clinics in underserved
-            regions in West Africa.</p>
+          <p>Co-founded a nonprofit that delivers medical and educational supplies to schools and clinics in underserved communities. We have delivered over $60,000 in supplies across Ghana, Cameroon, Nigeria and Nicaragua.</p>
           <a href="https://www.instagram.com/mobilize.africa/" target="_blank" class="pub-link">Follow our work on
             Instagram →</a>
         </div>
       </div>
 
       <div class="project-card" style="margin-top: 2rem;">
-        <div class="project-image">
+        <div class="project-image reveal">
           <img src="images/sling-health-msu-chm.png" alt="Sling Health MSU CHM"
             style="object-fit: contain; padding: 1.5rem;">
         </div>
-        <div class="project-content">
+        <div class="project-content reveal">
           <h4>Student Advisor, Sling Health MSU</h4>
-          <p>Sling Health is a student-run biomedical design incubator at the Michigan State University College of
-            Human Medicine. Clinicians submit unmet problems from their own practice, and student teams from medicine,
-            engineering, business, and design spend a year building and testing a prototype.</p>
+          <p>Sling Health is a student-run biomedical design incubator at the Michigan State University College of Human Medicine. Clinicians bring problems from their own practice, and teams of medicine, engineering, business and design students spend a year building and testing a prototype.</p>
           <a href="https://msu.slinghealth.org/about" target="_blank" class="pub-link">Learn more about Sling Health
             MSU CHM →</a>
         </div>
       </div>
 
       <div class="project-card" style="margin-top: 2rem;">
-        <div class="project-image">
+        <div class="project-image reveal">
           <img src="images/east-lansing-leader.jpg" alt="East Lansing Emerging Leader Program">
         </div>
-        <div class="project-content">
+        <div class="project-content reveal">
           <h4>East Lansing Emerging Leader Program (2025)</h4>
-          <p>Selected as a participant in a local government leadership program focused on civic engagement, municipal
-            operations, and community impact. Worked alongside city officials and community leaders to gain insight
-            into
-            local governance, public service, and policy-making.</p>
+          <p>Selected for a local government leadership program focused on civic engagement, municipal operations and community impact. I worked alongside city officials and community leaders to learn how local governance and policy-making work.</p>
         </div>
       </div>
     </div>
@@ -336,23 +325,22 @@
 
       <!-- Winn CIPP Scholar -->
       <div class="project-card">
-        <div class="project-image">
+        <div class="project-image reveal">
           <img class="winn-photo" src="images/winn-cipp-certificate.jpg" alt="Angel Agyemang Prempeh holding his Winn CIPP certificate of completion" style="height: auto; aspect-ratio: 1 / 0.86; object-fit: cover; object-position: center 92%;">
         </div>
-        <div class="project-content">
+        <div class="project-content reveal">
           <h4>Winn CIPP Scholar (2026)</h4>
-          <p>Selected for the 2026 national cohort of the Robert A. Winn Clinical Investigator Pathway Program. I spent the summer at the University of Illinois Cancer Center studying knee alignment in
-            underrepresented populations.</p>
+          <p>Selected for the 2026 national cohort of the Robert A. Winn Clinical Investigator Pathway Program. I spent the summer at the University of Illinois Cancer Center studying knee alignment in underrepresented populations.</p>
           <p style="font-size: 1rem; margin-top: 0.75rem; color: var(--text-gray);">Supported by the Bristol Myers Squibb Foundation and Gilead Sciences.</p>
           <a href="https://winnawards.org/winn-cipp/" target="_blank" rel="noopener noreferrer" class="pub-link">About Winn CIPP →</a>
         </div>
       </div>
 
       <div class="project-card">
-        <div class="project-image">
+        <div class="project-image reveal">
           <img src="images/award-ceremony.jpg" alt="E. A. Rankin Scholar Award" style="object-position: center top;">
         </div>
-        <div class="project-content">
+        <div class="project-content reveal">
           <h4>E. A. Rankin Scholar</h4>
           <p>Awarded E. Anthony Rankin Scholar by the Society of Military Orthopedic Surgeons for immersive rotation
             at
@@ -361,10 +349,10 @@
       </div>
 
       <div class="project-card">
-        <div class="project-image">
+        <div class="project-image reveal">
           <img src="images/public-scholarship-earth.jpg" alt="Public Scholarship and Digital Outreach">
         </div>
-        <div class="project-content">
+        <div class="project-content reveal">
           <h4>Public Scholarship and Digital Outreach</h4>
           <p>I maintain a public-facing platform with over 11,000 followers where I translate research, health policy,
             and
@@ -376,23 +364,20 @@
       </div>
 
       <div class="project-card" style="margin-top: 2rem;">
-        <div class="project-image">
+        <div class="project-image reveal">
           <img src="images/tv-studio.jpg" alt="Media Engagement">
         </div>
-        <div class="project-content">
+        <div class="project-content reveal">
           <h4>Media Engagement</h4>
-          <p>Featured on ABC4 WoodTV discussing Reach Out to Youth, an initiative that brings children from
-            underserved
-            communities into medical environments. I also engage in public-facing health education through media and
-            digital platforms.</p>
+          <p>Featured on ABC4 WoodTV discussing Reach Out to Youth, an initiative that brings children from underserved communities into medical settings. I also share health education through media and digital platforms.</p>
         </div>
       </div>
 
       <div class="project-card" style="margin-top: 2rem;">
-        <div class="project-image">
+        <div class="project-image reveal">
           <img src="images/emt-red-jacket.jpg" alt="Emergency Medical Technician">
         </div>
-        <div class="project-content">
+        <div class="project-content reveal">
           <h4>Emergency Medical Technician (EMT)</h4>
           <p>Completed EMT training with hands-on experience in emergency response, patient assessment, and basic life
             support.</p>
@@ -407,56 +392,56 @@
       <h2>Featured Publications</h2>
       <div class="publications-grid">
 
-        <div class="publication-card">
+        <div class="publication-card reveal">
           <h4>Readability and Content Integrity of Discharge Documents for Common Pediatric Orthopaedic Procedures Before and After Artificial Intelligence Simplification</h4>
           <p class="journal">Journal of Pediatric Orthopaedics • 2026</p>
           <p class="description"><strong>Prempeh AGA</strong>, Saeed R, Hill C, Kopp L, Tenfelde A.</p>
           <a href="https://doi.org/10.1097/BPO.0000000000003508" target="_blank" class="pub-link">View Publication →</a>
         </div>
 
-        <div class="publication-card">
+        <div class="publication-card reveal">
           <h4>Pes Anserine Bursitis: An Underrecognized Cause of Medial Knee Pain – A Review of Diagnosis, Associated Conditions, and Evidence-Based Management</h4>
           <p class="journal">Orthopedic Research and Reviews • 2026</p>
           <p class="description">Tani B, Haddad A, Gleeson G, <strong>Prempeh AGA</strong>, Kress DJ, Jildeh TR.</p>
           <a href="https://doi.org/10.2147/ORR.S643100" target="_blank" class="pub-link">View Publication →</a>
         </div>
 
-        <div class="publication-card">
+        <div class="publication-card reveal">
           <h4>Elevated Length of Stay and Cost of Orthopedic Hospitalization are Associated with Urban Setting, Non-Trauma Diagnosis, and Medicare Enrollment</h4>
           <p class="journal">Orthopedic Research and Reviews • 2026</p>
           <p class="description"><strong>Prempeh AGA</strong>, Oni O, Tenfelde A.</p>
           <a href="https://doi.org/10.2147/ORR.S579574" target="_blank" class="pub-link">View Publication →</a>
         </div>
 
-        <div class="publication-card">
+        <div class="publication-card reveal">
           <h4>PEEK corkscrew anchor repair of bilateral quadriceps tendon tears in a female patient: A case report</h4>
           <p class="journal">Journal of Orthopaedic Reports • 2026</p>
           <p class="description"><strong>Prempeh AGA</strong>, Ferreira E, Gibbs H, Lopreiato N.</p>
           <a href="https://doi.org/10.1016/j.jorep.2025.100680" target="_blank" class="pub-link">View Publication →</a>
         </div>
 
-        <div class="publication-card">
+        <div class="publication-card reveal">
           <h4>Opioid Escalation in the ICU and 90-Day Readmission After Major Surgery: A Retrospective Cohort Study Using the MIMIC-IV Database</h4>
           <p class="journal">Journal of Intensive Care Medicine • 2026</p>
           <p class="description"><strong>Prempeh AGA</strong>, Tenfelde A.</p>
           <a href="https://doi.org/10.1177/08850666261425613" target="_blank" class="pub-link">View Publication →</a>
         </div>
 
-        <div class="publication-card">
+        <div class="publication-card reveal">
           <h4>Patient-reported outcomes after total knee arthroplasty with XPerience® versus standard irrigation</h4>
           <p class="journal">Journal of Orthopaedic Surgery and Research • 2025</p>
           <p class="description"><strong>Prempeh AGA</strong>, Ayala Ortiz JL, Marquess B, Farahani F, Ghomrawi H, McGwin G, Mabry S.</p>
           <a href="https://doi.org/10.1186/s13018-025-06483-8" target="_blank" class="pub-link">View Publication →</a>
         </div>
 
-        <div class="publication-card">
+        <div class="publication-card reveal">
           <h4>Impact of Achilles tendon ruptures on performance in National Football League players: a matched cohort study</h4>
           <p class="journal">The Physician and Sportsmedicine • 2026</p>
           <p class="description"><strong>Prempeh AGA</strong>, Pellizzari M, Akinyemi V, Patel S, Vespa V, Galardi W, Tenfelde A, Jildeh TR.</p>
           <a href="https://www.tandfonline.com/doi/full/10.1080/00913847.2026.2682120" target="_blank" class="pub-link">View Publication →</a>
         </div>
 
-        <div class="publication-card">
+        <div class="publication-card reveal">
           <h4>Mask Use to Curtail Influenza in a Post-COVID-19 World: Modeling Study</h4>
           <p class="journal">JMIRx Med • 2022 • ★ Best Poster Award</p>
           <p class="description">Froese H, <strong>Prempeh AGA</strong>.</p>
@@ -473,7 +458,7 @@
 
       <a href="chocolate.html" class="chocolate-link">
         <div class="project-card chocolate-card">
-          <div class="project-content">
+          <div class="project-content reveal">
             <h4>Angel’s List of Finest Premium Chocolates 🍫</h4>
             <p>In another world, I would have loved to be a chocolatier. I like to collect and sample chocolate from all over the world.</p>
             <span class="pub-link">See the Rankings →</span>
@@ -528,6 +513,38 @@
         }
       });
     }
+
+    // Scroll reveal: each band fades and slides into place, like the chocolate page
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { threshold: 0.15 });
+      els.forEach(function (e) { io.observe(e); });
+    })();
+    // Color flow: bands shift smoothly from light blue to light yellow to light grey down the page
+    (function () {
+      var stops = [[0, [227, 238, 251]], [0.24, [240, 245, 250]], [0.27, [255, 247, 220]], [0.4, [255, 242, 204]], [0.56, [252, 246, 230]], [0.68, [245, 244, 241]], [1, [236, 237, 241]]];
+      function at(t) {
+        for (var i = 1; i < stops.length; i++) {
+          if (t <= stops[i][0]) {
+            var a = stops[i - 1], b = stops[i], f = (t - a[0]) / (b[0] - a[0]);
+            return 'rgb(' + a[1].map(function (v, k) { return Math.round(v + (b[1][k] - v) * f); }).join(',') + ')';
+          }
+        }
+        return 'rgb(' + stops[stops.length - 1][1].join(',') + ')';
+      }
+      var bands = document.querySelectorAll('#projects .project-card, #leadership .project-card, #activities .project-card, #publications .publication-card');
+      var n = bands.length;
+      bands.forEach(function (b, i) { b.style.setProperty('--band', at(n > 1 ? i / (n - 1) : 0)); });
+      ['projects', 'leadership', 'activities', 'publications'].forEach(function (id) {
+        var sec = document.getElementById(id), first = sec && sec.querySelector('.project-card, .publication-card');
+        if (first) sec.style.background = first.style.getPropertyValue('--band');
+      });
+      var more = document.querySelector('#projects .show-more-container'), proj = document.querySelectorAll('#projects .project-card');
+      if (more && proj.length) { var c = proj[proj.length - 1].style.getPropertyValue('--band'); more.style.background = c; more.style.boxShadow = '0 0 0 100vmax ' + c; more.style.clipPath = 'inset(0 -100vmax)'; }
+    })();
   </script>
 </body>
 
