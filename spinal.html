@@ -6,7 +6,7 @@
   <meta name="author" content="Angel Agyemang Prempeh">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spinal. | Angel G. A. Prempeh</title>
-  <meta name="description" content="Spinal is a thin wearable strip that reads the curve of your spine and gives a gentle haptic buzz when your posture drifts. Built for surgeons, made for everyone. In development by Angel Prempeh through Sling Health MSU.">
+  <meta name="description" content="Spinal is a thin wearable strip that reads the curve of your spine and gives a gentle haptic buzz when your posture drifts. Built for surgeons, made for everyone. In development by Angel Prempeh.">
   <link rel="canonical" href="https://angelprempeh.com/spinal.html">
   <meta property="og:title" content="Spinal. | Real-time posture feedback">
   <meta property="og:description" content="A thin wearable that reads the curve of your spine and buzzes when your posture drifts. Built for surgeons, made for everyone.">
@@ -85,6 +85,23 @@
     .center p { margin-left: auto; margin-right: auto; }
     .kicker { display: block; font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-bottom: 0.8rem; }
 
+    /* phone */
+    .phone-wrap { display: flex; justify-content: center; }
+    .phone { position: relative; width: 300px; aspect-ratio: 300 / 620; border-radius: 46px; background: #050607; padding: 12px; box-shadow: 0 0 0 2px #2a2e33, 0 30px 80px rgba(0, 0, 0, 0.55); }
+    .phone .notch { position: absolute; top: 22px; left: 50%; width: 92px; height: 26px; border-radius: 14px; background: #000; transform: translateX(-50%); z-index: 2; }
+    .phone .scr { height: 100%; border-radius: 35px; background: #111316; padding: 58px 22px 22px; color: var(--text); }
+    .phone .sb { position: absolute; top: 26px; left: 40px; right: 40px; display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; }
+    .phone .sb i { color: var(--accent); font-style: normal; }
+    .phone .lbl { font-size: 0.78rem; color: var(--dim); font-weight: 600; margin: 0 0 0.6rem; }
+    .phone .score { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 1.1rem; }
+    .phone .score b { font-size: 3.4rem; font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+    .phone .score span { color: var(--dim); font-size: 0.95rem; }
+    .phone .mini { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1.6rem; }
+    .phone .mini div { background: #1b1e22; border-radius: 14px; padding: 0.8rem 0.9rem; }
+    .phone .mini b { display: block; font-size: 1.15rem; font-weight: 650; }
+    .phone .mini span { font-size: 0.75rem; color: var(--dim); }
+    .phone .wk { width: 100%; height: auto; display: block; }
+    .phone .wk text { fill: #7d838b; font-size: 11px; font-family: var(--font); }
     /* problem charts */
     .charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 3rem auto 0; max-width: 940px; }
     .donut { text-align: center; }
@@ -275,20 +292,26 @@
   </section>
 
   <section class="band alt">
-    <div class="wrap">
-      <div class="center reveal">
-        <span class="kicker">Who it's for</span>
-        <h2>Built in the OR. Made for every day.</h2>
+    <div class="wrap row">
+      <div class="media reveal phone-wrap">
+        <div class="phone" role="img" aria-label="Spinal app on a phone showing today's posture score and a weekly chart">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="sb"><span>9:41</span><span>Spinal<i>.</i></span></div>
+            <p class="lbl">Today</p>
+            <div class="score"><b>86%</b><span>upright</span></div>
+            <div class="mini"><div><b>12</b><span>buzzes</span></div><div><b>41 min</b><span>slouched</span></div></div>
+            <p class="lbl">This week</p>
+            <svg class="wk" viewBox="0 0 270 142" aria-hidden="true"><rect x="14" y="43" width="20" height="75" rx="6" fill="#3a3f46"/><text x="24" y="136" text-anchor="middle">M</text><rect x="50" y="37" width="20" height="81" rx="6" fill="#3a3f46"/><text x="60" y="136" text-anchor="middle">T</text><rect x="86" y="40" width="20" height="78" rx="6" fill="#3a3f46"/><text x="96" y="136" text-anchor="middle">W</text><rect x="122" y="31" width="20" height="87" rx="6" fill="#3a3f46"/><text x="132" y="136" text-anchor="middle">T</text><rect x="158" y="27" width="20" height="91" rx="6" fill="#3a3f46"/><text x="168" y="136" text-anchor="middle">F</text><rect x="194" y="33" width="20" height="85" rx="6" fill="#3a3f46"/><text x="204" y="136" text-anchor="middle">S</text><rect x="230" y="23" width="20" height="95" rx="6" fill="var(--accent)"/><text x="240" y="136" text-anchor="middle">S</text></svg>
+            <p class="lbl" style="margin-top:1.4rem">Forward lean today</p>
+            <svg class="wk" viewBox="0 0 270 104" aria-hidden="true"><defs><clipPath id="hi"><rect x="0" y="0" width="270" height="42.4"/></clipPath></defs><line x1="0" x2="270" y1="42.4" y2="42.4" stroke="#4a5058" stroke-dasharray="3 4"/><path d="M5.0 66.1 L18.7 63.5 L32.4 58.2 L46.1 60.9 L59.7 50.3 L73.4 34.4 L87.1 26.5 L100.8 45.0 L114.5 58.2 L128.2 60.9 L141.8 55.6 L155.5 47.6 L169.2 31.8 L182.9 21.2 L196.6 37.1 L210.3 52.9 L223.9 58.2 L237.6 60.9 L251.3 55.6 L265.0 58.2" fill="none" stroke="#5d636b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M5.0 66.1 L18.7 63.5 L32.4 58.2 L46.1 60.9 L59.7 50.3 L73.4 34.4 L87.1 26.5 L100.8 45.0 L114.5 58.2 L128.2 60.9 L141.8 55.6 L155.5 47.6 L169.2 31.8 L182.9 21.2 L196.6 37.1 L210.3 52.9 L223.9 58.2 L237.6 60.9 L251.3 55.6 L265.0 58.2" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#hi)"/><text x="5" y="102">8 AM</text><text x="265" y="102" text-anchor="end">6 PM</text></svg>
+          </div>
+        </div>
       </div>
-      <div class="duo">
-        <div class="card reveal">
-          <h3>In the operating room</h3>
-          <p>Long cases, loupes and headlights pull surgeons into the same bent posture for hours. Spinal gives surgeons, residents and OR teams a signal they can feel without breaking focus.</p>
-        </div>
-        <div class="card reveal">
-          <h3>Everyday life</h3>
-          <p>Desks, laptops, long drives and phones do the same thing to everyone else. Spinal works the same way at a desk as it does in the OR, for anyone who wants to look after their back.</p>
-        </div>
+      <div class="reveal">
+        <span class="kicker">The app</span>
+        <h2>A log of your back.</h2>
+        <p>Spinal syncs to your phone. See how much of your day you spent upright, how often it buzzed, and how your posture trends across the week.</p>
       </div>
     </div>
   </section>
@@ -311,7 +334,7 @@
     <div class="wrap reveal">
       <span class="kicker">Where we are</span>
       <h2>In development</h2>
-      <p>We are building the first working prototype through Sling Health MSU and plan to test it with surgeons and residents first.</p>
+      <p>We are currently building the first prototype and plan to test it with surgeons and residents first.</p>
     </div>
   </section>
 
