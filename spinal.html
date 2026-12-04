@@ -8,7 +8,7 @@
   <title>Spinal. | Angel G. A. Prempeh</title>
   <meta name="description" content="Spinal is a thin wearable strip that reads the curve of your spine and gives a gentle haptic buzz when your posture drifts. Built for surgeons, made for everyone. In development by Angel Prempeh through Sling Health MSU.">
   <link rel="canonical" href="https://angelprempeh.com/spinal.html">
-  <meta property="og:title" content="Spinal. | Feel your posture before you feel the pain">
+  <meta property="og:title" content="Spinal. | Posture feedback you can feel">
   <meta property="og:description" content="A thin wearable that reads the curve of your spine and buzzes when your posture drifts. Built for surgeons, made for everyone.">
   <meta property="og:image" content="https://angelprempeh.com/images/spinal-hero.jpg">
   <meta name="theme-color" content="#0e1012">
@@ -57,10 +57,8 @@
     .brand span { color: var(--accent); }
     .hero h1 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); font-weight: 650; line-height: 1.12; letter-spacing: -0.03em; margin: 1.1rem 0 0.9rem; max-width: 18ch; }
     .hero p { color: var(--dim); font-size: 1.12rem; line-height: 1.6; max-width: 36ch; }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 1.8rem; }
-    .tags span { font-size: 0.85rem; padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); }
     .btn {
-      display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px;
+      display: inline-flex; margin-top: 1.8rem; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px;
       background: var(--accent); color: #111; font-weight: 600; text-decoration: none; transition: transform 0.2s ease;
     }
     .btn:hover { transform: translateY(-2px); }
@@ -96,7 +94,8 @@
     .donut .ring { position: relative; }
     .donut .val { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.04em; color: var(--dark-text); }
     .donut h3 { margin-top: 1.1rem; font-size: 1.1rem; font-weight: 600; color: var(--dark-text); }
-    .donut p { margin: 0.4rem auto 0; max-width: 24ch; font-size: 0.98rem; line-height: 1.5; color: #4a5058; }
+    .donut p b { color: var(--dark-text); font-weight: 600; }
+    .donut p { margin: 1rem auto 0; max-width: 24ch; font-size: 0.98rem; line-height: 1.5; color: #4a5058; }
     .scale { max-width: 940px; margin: 3.2rem auto 1.2rem; text-align: center; }
     .scale b { display: block; font-size: clamp(3rem, 8vw, 5.2rem); font-weight: 700; letter-spacing: -0.05em; color: var(--dark-text); line-height: 1; }
     .scale b span { color: var(--accent); }
@@ -194,14 +193,13 @@
     <div class="wrap">
       <div class="reveal">
         <div class="brand">Spinal<span>.</span></div>
-        <h1>Feel your posture before you feel the pain.</h1>
+        <h1>Posture feedback you can feel.</h1>
         <p>A thin wearable strip that reads the curve of your spine and gives you a gentle buzz the moment your posture drifts. Built for surgeons. Made for everyone.</p>
-        <div class="tags"><span>Haptic feedback</span><span>Surgeons</span><span>Everyday wear</span></div>
         <a class="btn" href="#inside">See how it works</a>
       </div>
       <div class="reveal">
-        <div class="pulse-frame" style="--x:47.9%;--y:47.6%">
-          <img src="images/spinal-hero.jpg" alt="Spinal sensor strip worn along the spine, with the hub buzzing">
+        <div class="pulse-frame" style="--x:47.1%;--y:40.5%">
+          <img src="images/spinal-hero.jpg" alt="Spinal worn along the spine of a woman in workout clothes, with the hub buzzing">
           <i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i>
         </div>
       </div>
@@ -213,20 +211,20 @@
       <div class="center reveal">
         <span class="kicker">The problem</span>
         <h2>Bad posture turns into pain.</h2>
-        <p>Surgeons spend hours bent over the operating table with their neck flexed and back rounded, and the strain builds case after case. The rest of us do a version of the same thing at desks, in cars and on our phones. Exoskeletons can support the back, but they are expensive and bulky, so few people ever use one.</p>
+        <p>Surgeons spend hours bent over the operating table with their neck flexed and back rounded, and the strain builds case after case. The rest of us do a version of the same thing at desks, in cars and on our phones.</p>
       </div>
       <div class="charts">
         <div class="donut reveal" data-pct="60">
           <div class="ring"><svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="50"/><circle class="arc" cx="60" cy="60" r="50"/></svg><div class="val">60%</div></div>
-          <h3>Neck pain</h3><p>of surgeons and interventionalists in a given year</p>
+          <p>of surgeons report <b>neck pain</b> in a given year</p>
         </div>
         <div class="donut reveal" data-pct="49">
           <div class="ring"><svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="50"/><circle class="arc" cx="60" cy="60" r="50"/></svg><div class="val">49%</div></div>
-          <h3>Back pain</h3><p>of surgeons and interventionalists in a given year</p>
+          <p>of surgeons report <b>back pain</b> in a given year</p>
         </div>
         <div class="donut reveal" data-pct="12.5">
           <div class="ring"><svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="50"/><circle class="arc" cx="60" cy="60" r="50"/></svg><div class="val">1 in 8</div></div>
-          <h3>Time away</h3><p>of those with a work-related disorder need leave, practice changes or early retirement</p>
+          <p>surgeons with a work-related disorder need <b>time away</b>, practice changes or early retirement</p>
         </div>
       </div>
       <div class="scale reveal"><b>619M<span>.</span></b><p>People worldwide live with low back pain, the leading cause of disability.</p></div>
@@ -237,8 +235,8 @@
   <section class="band haptic">
     <div class="wrap row">
       <div class="media reveal">
-        <div class="pulse-frame" style="--x:53.5%;--y:41.2%">
-          <img src="images/spinal-alert.jpg" alt="Spinal buzzing on the upper back as the torso bends forward">
+        <div class="pulse-frame" style="--x:35.2%;--y:40.0%">
+          <img src="images/spinal-alert.jpg" alt="A surgeon leaning forward while Spinal buzzes on his upper back">
           <i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i>
         </div>
       </div>
@@ -362,6 +360,7 @@
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
   <script>
   {
     const stage = document.getElementById('stage'), cv = document.getElementById('cv');
@@ -383,16 +382,16 @@
         const pm = new THREE.PMREMGenerator(R);
         scene.environment = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
       }
-      const cam = new THREE.PerspectiveCamera(30, 1, 1, 3000);
+      const cam = new THREE.PerspectiveCamera(30, 1, 20, 2000);
       const STILL = location.search.indexOf('still') > -1;
       let NARROW = false;
       const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(60, 110, 90); key.castShadow = true;
-      key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -60, right: 60, top: 80, bottom: -30, near: 10, far: 400 }); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.06; key.shadow.radius = 6;
+      key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -70, right: 70, top: 90, bottom: -120, near: 10, far: 500 }); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.06; key.shadow.radius = 6;
       scene.add(key);
       const rim = new THREE.DirectionalLight(0xffd9c2, 1.4); rim.position.set(-80, 60, -100); scene.add(rim);
       scene.add(new THREE.HemisphereLight(0xffffff, 0x30343a, 0.5));
       const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.35 }));
-      ground.rotation.x = -Math.PI / 2; ground.position.y = -9; ground.receiveShadow = true; scene.add(ground);
+      ground.rotation.x = -Math.PI / 2; ground.position.y = -106; ground.receiveShadow = true; scene.add(ground);
 
       // tape weave texture
       const tc = document.createElement('canvas'); tc.width = tc.height = 128; const tx = tc.getContext('2d');
@@ -403,6 +402,7 @@
       const P = (c, o = {}) => new THREE.MeshPhysicalMaterial(Object.assign({ color: c, roughness: 0.5, metalness: 0 }, o));
       const mat = {
         body: P(0xdedad4, { roughness: 0.62, clearcoat: 0.12, clearcoatRoughness: 0.6 }),
+        skin: P(0x6e4632, { roughness: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.5 }),
         strip: P(0x2a2d32, { roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35, side: THREE.DoubleSide }),
         trace: P(0xb87333, { metalness: 1, roughness: 0.32 }),
         tape: P(0xdcd2c4, { roughness: 0.95, bumpMap: weave, bumpScale: 0.02, side: THREE.DoubleSide }),
@@ -416,7 +416,7 @@
       };
 
       const V = (x, y, z) => new THREE.Vector3(x, y, z), X = V(1, 0, 0), D = Math.PI / 180;
-      const BASE = [[50, -2.2], [46, -.6], [40, 1], [33, 1.9], [26, 1.6], [18, .3], [10, -.9], [3, -.6], [-3, .2], [-8, .6]];
+      const BASE = [[50, -9.6], [46, -7.3], [40, -5.6], [33, -3.2], [26, -2.6], [18, -3.1], [10, -3.9], [3, -3.7], [-3, -2.7], [-8, -2.3]];
       const bump = (y, c, w) => Math.exp(-(((y - c) / w) ** 2));
       function spine(s) {
         return new THREE.CatmullRomCurve3(BASE.map(([y, z]) => {
@@ -424,6 +424,12 @@
           const f = Math.max(0, (y + 8) / 58), a = -s * 20 * D * f, yy = y + 8;
           return V(0, yy * Math.cos(a) - z * Math.sin(a) - 8, yy * Math.sin(a) + z * Math.cos(a));
         }), false, 'centripetal');
+      }
+      const NECK = V(0, 48, -11);
+      function bendPt(x, y, z, s, out) {
+        let a = 0;
+        if (y > -8) { z += s * 2.4 * bump(y, 32, 9) + s * 1.1 * bump(y, 9, 6); a = -s * 20 * D * ((y + 8) / 58); const yy = y + 8, c = Math.cos(a), sn = Math.sin(a); const ny = yy * c - z * sn - 8, nz = yy * sn + z * c; y = ny; z = nz; }
+        out.set(x, y, z); return a;
       }
       function frame(c, u) { const p = c.getPointAt(u), t = c.getTangentAt(u), n = t.clone().cross(X).normalize(), up = n.clone().cross(X).normalize(); return { p, n, up }; }
       const c0 = spine(0);
@@ -440,8 +446,9 @@
         });
         const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); g.setIndex(I); g.computeVertexNormals(); return g;
       }
+      let TW = 1;
       const PROF = [[0, 5, 4.6], [.05, 15, 8], [.11, 19.5, 10], [.3, 18, 11], [.55, 15, 9.5], [.75, 14.5, 9], [.9, 16.5, 9.5], [1, 17, 9.5]];
-      function prof(u) { for (let i = 1; i < PROF.length; i++) if (u <= PROF[i][0]) { const [a, w0, d0] = PROF[i - 1], [b, w1, d1] = PROF[i], k = (u - a) / (b - a), sk = k * k * (3 - 2 * k); return [w0 + (w1 - w0) * sk, d0 + (d1 - d0) * sk]; } return [17, 9.5]; }
+      function prof(u) { for (let i = 1; i < PROF.length; i++) if (u <= PROF[i][0]) { const [a, w0, d0] = PROF[i - 1], [b, w1, d1] = PROF[i], k = (u - a) / (b - a), sk = k * k * (3 - 2 * k); return [(w0 + (w1 - w0) * sk) * TW, (d0 + (d1 - d0) * sk) * TW]; } return [17 * TW, 9.5 * TW]; }
       function torso(c) {
         const N = 90, S = 64, Pp = [], I = [];
         for (let i = 0; i <= N; i++) { const u = i / N, f = frame(c, u), [w, d] = prof(u); for (let j = 0; j <= S; j++) { const a = j / S * 2 * Math.PI, ca = Math.cos(a), sa = Math.sin(a); const q = f.p.clone().addScaledVector(X, w * Math.sign(ca) * Math.pow(Math.abs(ca), 0.85)).addScaledVector(f.n, d * (sa - 1) - 0.04); Pp.push(q.x, q.y, q.z); } }
@@ -474,10 +481,53 @@
       const ring = new THREE.Mesh(new THREE.TorusGeometry(3.6, .09, 10, 72), mat.ring);
       Object.values(hp).forEach(m => hub.add(m)); hub.add(ring); scene.add(hub);
 
+      // x-ray layer: the device is drawn a second time on its own and laid over the surgeon, so it shows through the gown
+      [tapeM, stripM, traceM, c7, l3, hub].forEach(o => o.traverse(c => c.layers.enable(1)));
+      scene.traverse(o => { if (o.isLight) o.layers.enable(1); });
+      const RT = new THREE.WebGLRenderTarget(1, 1, { stencilBuffer: true });
+      const ovScene = new THREE.Scene(), ovCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      ovScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: RT.texture, transparent: true, opacity: 0.85, depthTest: false, depthWrite: false })));
+
+      // realistic surgeon (Meshy model), bent with the same math as the strip
+      let doc = null, lastS = -1;
+      const tmpV = new THREE.Vector3();
+      if (THREE.GLTFLoader) new THREE.GLTFLoader().load('images/spinal-surgeon.glb', g => {
+        let mesh = null; g.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
+        if (!mesh) return;
+        const src = mesh.geometry, geo = new THREE.BufferGeometry();
+        ['position', 'normal', 'uv'].forEach(n => { const at = src.attributes[n], k = at.itemSize, arr = new Float32Array(at.count * k); for (let i = 0; i < at.count; i++) { arr[i * k] = at.getX(i); arr[i * k + 1] = at.getY(i); if (k > 2) arr[i * k + 2] = at.getZ(i); } geo.setAttribute(n, new THREE.BufferAttribute(arr, k)); });
+        geo.setIndex(src.index); geo.computeBoundingBox();
+        const S = 178 / (geo.boundingBox.max.y - geo.boundingBox.min.y);
+        geo.applyMatrix4(new THREE.Matrix4().makeTranslation(0, -geo.boundingBox.min.y * S - 106, -27.6).multiply(new THREE.Matrix4().makeRotationY(Math.PI)).multiply(new THREE.Matrix4().makeScale(S, S, S)));
+        const rest = geo.attributes.position.array.slice(), restN = geo.attributes.normal.array.slice();
+        const m = mesh.material; m.metalness = 0; m.roughness = 0.85; m.metalnessMap = null; m.roughnessMap = null; m.normalMap = null; m.side = THREE.DoubleSide; m.envMapIntensity = 0.8;
+        const sg = new THREE.Mesh(geo, m); sg.castShadow = true; scene.add(sg);
+        doc = { geo, rest, restN };
+        neck.visible = head.visible = body.visible = false; lastKey = ''; lastS = -1;
+        [tapeM, stripM, traceM, c7, l3, hub].forEach(o => o.traverse(c => { c.receiveShadow = false; }));
+      });
+      function bendSurgeon(s) {
+        if (!doc || s === lastS) return; lastS = s;
+        const { geo, rest, restN } = doc, P = geo.attributes.position.array, N = geo.attributes.normal.array;
+        const piv = new THREE.Vector3(); bendPt(NECK.x, NECK.y, NECK.z, s, piv);
+        const nod = s * 16 * D;
+        for (let i = 0; i < rest.length; i += 3) {
+          const y0 = rest[i + 1];
+          let a = bendPt(rest[i], y0, rest[i + 2], s, tmpV);
+          let y = tmpV.y, z = tmpV.z;
+          if (y0 > 46) { const b = -nod * sm(46, 60, y0), c = Math.cos(b), sn = Math.sin(b), dy = y - piv.y, dz = z - piv.z; y = piv.y + dy * c - dz * sn; z = piv.z + dy * sn + dz * c; a += b; }
+          P[i] = tmpV.x; P[i + 1] = y; P[i + 2] = z;
+          const c = Math.cos(a), sn = Math.sin(a), ny = restN[i + 1], nz = restN[i + 2];
+          N[i] = restN[i]; N[i + 1] = ny * c - nz * sn; N[i + 2] = ny * sn + nz * c;
+        }
+        geo.attributes.position.needsUpdate = true; geo.attributes.normal.needsUpdate = true; geo.computeBoundingSphere();
+      }
+
       function place(g, f, off) { g.position.copy(f.p).addScaledVector(f.n, off); g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, f.up, f.n)); }
       let curve = c0, lastKey = '';
       function build(s, e) {
         const k = s.toFixed(3) + '|' + e.toFixed(3); if (k === lastKey) return; lastKey = k;
+        bendSurgeon(s);
         const c = curve = spine(s);
         body.geometry.dispose(); body.geometry = torso(c);
         const so = .07 + e * 2.2;
@@ -495,9 +545,9 @@
 
       // camera keys for the three steps
       const K = [
-        { p: V(104, 52, 138), t: V(0, 24, 0) },
-        { p: V(70, 36, 58), t: V(0, 26, 4) },
-        { p: V(146, 50, 84), t: V(0, 21, 0) }
+        { p: V(150, 70, 230), t: V(0, 12, 0) },
+        { p: V(92, 46, 96), t: V(0, 27, 0) },
+        { p: V(220, 50, 110), t: V(0, 14, -8) }
       ];
       const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
       const tags = [...document.querySelectorAll('.tag3d')];
@@ -514,6 +564,7 @@
         if (STILL) cam.clearViewOffset(); else if (w >= 860) cam.setViewOffset(w, h, -w * 0.13, 0, w, h); else cam.setViewOffset(w, h, w * 0.08, h * 0.17, w, h);
         NARROW = w < 860;
         cam.updateProjectionMatrix();
+        const db = R.getDrawingBufferSize(new THREE.Vector2()); RT.setSize(db.x, db.y);
       }
       new ResizeObserver(size).observe(stage); size();
 
@@ -540,6 +591,12 @@
         mat.led.color.set(alert ? 0xff6a1a : 0xdfe8e2);
         if (alert && !reduce) { const k = (now / 650) % 1; mat.ring.opacity = 0.95 * (1 - k); ring.scale.setScalar(0.9 + k * 0.7); } else { mat.ring.opacity = alert ? 0.8 : 0; ring.scale.setScalar(1); }
         R.render(scene, cam);
+        if (doc) {
+          cam.layers.set(1); R.setRenderTarget(RT); R.clear(); R.shadowMap.autoUpdate = false;
+          R.render(scene, cam);
+          R.shadowMap.autoUpdate = true; R.setRenderTarget(null); cam.layers.set(0);
+          R.autoClear = false; R.render(ovScene, ovCam); R.autoClear = true;
+        }
         const showTags = e > 0.6, W = stage.clientWidth, H = stage.clientHeight;
         tags.forEach(el => {
           if (!showTags) { el.style.opacity = 0; return; }
